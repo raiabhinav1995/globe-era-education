@@ -24,9 +24,15 @@ If the site moves to its own domain, change `url` in `site.config.json` and rebu
 
 ## Enquiry form
 
-Enquiries go to the business email through [FormSubmit](https://formsubmit.co). The first submission from a new web address sends an activation email to that inbox. Open it and confirm once; until then the form reports that the enquiry was not sent.
+Recommended: Web3Forms (free for 250 enquiries a month).
 
-To use another service or a CRM, change `formEndpoint` in `site.config.json`, and the two `formsubmit.co` entries in the security policy in `src/layout.html`.
+1. Create a form at https://app.web3forms.com/onboarding/create using the business email.
+2. Put the access key from that email in `web3formsKey` in `site.config.json`. The key is meant to be public.
+3. Run `node build.mjs`, commit, push, and send a test enquiry from the live site.
+
+With no key set, the form uses FormSubmit, which needs a one-time activation from the inbox and did not respond reliably in testing on 22 December 2026.
+
+If delivery fails, the visitor is told so and offered an email link with their details filled in.
 
 ## Add a programme
 

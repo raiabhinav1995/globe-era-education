@@ -39,12 +39,12 @@ if (form) {
     e.preventDefault();
     const bad = fields.filter(el => !check(el));
     if (bad.length) return bad[0].focus();
-    const data = Object.fromEntries(new FormData(form)), url = form.dataset.endpoint, email = url.split('/').pop();
-    const body = Object.entries(data).filter(([k, v]) => k[0] !== '_' && v).map(([k, v]) => `${k}: ${v}`).join('\n');
+    const data = Object.fromEntries(new FormData(form)), url = form.dataset.endpoint, email = form.dataset.email;
+    const body = Object.entries(data).filter(([k, v]) => v && form.elements[k]?.id).map(([k, v]) => `${k}: ${v}`).join('\n');
     button.disabled = true; button.textContent = 'Submitting, please wait'; box.hidden = true;
-    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 60000);
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 30000);
     try {
-      const r = await fetch(url, { method: 'POST', signal: stop.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...data, _captcha: 'false' }) });
+      const r = await fetch(url, { method: 'POST', signal: stop.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
       const out = await r.json();
       if (!r.ok || String(out.success) !== 'true') throw Error(out.message || r.status);
       form.reset(); say('ok', 'Enquiry submitted', 'Thank you. We have received your details and will reply by email or phone.');

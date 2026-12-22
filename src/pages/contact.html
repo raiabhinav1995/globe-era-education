@@ -9,9 +9,9 @@ description: Tell us about your educational background and interests, and ask ab
     <ul class="reach">{{reach}}</ul>
     <p class="note">Please don't send passport, bank or payment details through this form.</p>
   </div>
-  <form id="enquiry" action="{{formAction}}" method="POST" data-endpoint="{{formEndpoint}}" novalidate>
-    <input type="hidden" name="_subject" value="New website enquiry"><input type="hidden" name="_template" value="table">
-    <p class="trap" aria-hidden="true"><label>Leave this empty <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+  <form id="enquiry" action="{{formAction}}" method="POST" data-endpoint="{{formEndpoint}}" data-email="{{email}}" novalidate>
+    {{formHidden}}
+    <p class="trap" aria-hidden="true"><label>Leave this empty <input name="{{trap}}" tabindex="-1" autocomplete="off"></label></p>
     <div class="f"><label for="name">Full Name</label><input id="name" name="Full Name" autocomplete="name" required data-msg="Enter your full name."></div>
     <div class="f"><label for="email">Email Address</label><input id="email" name="email" type="email" autocomplete="email" required data-msg="Enter an email address like name@example.com."></div>
     <div class="f"><label for="mobile">WhatsApp / Mobile Number</label><input id="mobile" name="WhatsApp / Mobile" type="tel" autocomplete="tel" required pattern="\+?[0-9 \(\)\-]{7,20}" aria-describedby="mobile-h" data-msg="Enter your number with its country code, for example +44 7700 900123."><small id="mobile-h">Include your country code</small></div>
