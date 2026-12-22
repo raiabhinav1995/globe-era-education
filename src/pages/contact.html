@@ -1,0 +1,27 @@
+<!--
+title: Contact Us | Globe Era Education
+description: Tell us about your educational background and interests, and ask about suitable online degree programmes and admission.
+-->
+<section class="wrap contact">
+  <div>
+    <h1>Find the Right Online Degree for You</h1>
+    <p class="lead">Tell us about your educational background and interests. Our team will help you explore suitable online degree programmes and admission opportunities.</p>
+    <ul class="reach">{{reach}}</ul>
+    <p class="note">Please don't send passport, bank or payment details through this form.</p>
+  </div>
+  <form id="enquiry" action="{{formAction}}" method="POST" data-endpoint="{{formEndpoint}}" novalidate>
+    <input type="hidden" name="_subject" value="New website enquiry"><input type="hidden" name="_template" value="table">
+    <p class="trap" aria-hidden="true"><label>Leave this empty <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+    <div class="f"><label for="name">Full Name</label><input id="name" name="Full Name" autocomplete="name" required data-msg="Enter your full name."></div>
+    <div class="f"><label for="email">Email Address</label><input id="email" name="email" type="email" autocomplete="email" required data-msg="Enter an email address like name@example.com."></div>
+    <div class="f"><label for="mobile">WhatsApp / Mobile Number</label><input id="mobile" name="WhatsApp / Mobile" type="tel" autocomplete="tel" required pattern="\+?[0-9 \(\)\-]{7,20}" aria-describedby="mobile-h" data-msg="Enter your number with its country code, for example +44 7700 900123."><small id="mobile-h">Include your country code</small></div>
+    <div class="f"><label for="country">Country of Residence</label><input id="country" name="Country of Residence" autocomplete="country-name" required data-msg="Enter the country you live in."></div>
+    <div class="f"><label for="qualification">Highest Qualification</label><select id="qualification" name="Highest Qualification" required data-msg="Choose your highest qualification."><option value="">Select</option><option>Secondary school</option><option>Diploma or certificate</option><option>Bachelor's degree</option><option>Master's degree</option><option>Doctorate</option><option>Other</option></select></div>
+    <div class="f"><label for="programme">Programme Interested In</label><select id="programme" name="Programme Interested In" required data-msg="Choose a programme level."><option value="">Select</option><option>Bachelor's Degree</option><option>Master's Degree</option><option>Doctoral Programme: PhD</option><option>Doctoral Programme: DBA</option><option>Not sure yet</option></select></div>
+    <div class="f wide"><label for="subject">Preferred Subject</label><select id="subject" name="Preferred Subject"><option>Not sure yet</option>{{subjectOptions}}</select></div>
+    <div class="f wide"><label for="message">Message <span>(optional)</span></label><textarea id="message" name="Message" rows="4"></textarea></div>
+    <p class="consent wide">By submitting, you agree that we may contact you about your enquiry. See our <a href="privacy.html">Privacy Policy</a>.</p>
+    <div class="wide"><button class="btn" type="submit">Submit Enquiry</button></div>
+    <div class="wide" id="status" role="status" tabindex="-1" hidden></div>
+  </form>
+</section>
