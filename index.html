@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Globe Era Education</title>
+<meta name="claude:search" content="Website for Globe Era Education, a study-abroad and online-degree guidance service. Five pages: home, about, study destinations, courses and contact. Visitors spin an interactive globe, filter subjects by degree level and prepare an enquiry email. Navy, white and gold, illustrated, minimalist.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Guidance on Bachelor's, Master's, PhD and DBA programmes in Malta, the USA and Europe, and on doctorates you can complete online.">
+<meta name="theme-color" content="#0c2247">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="brand" href="#home"><img src="img/logo.svg" alt=""><span>Globe Era<span>Education</span></span></a>
+  <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  <nav id="nav" aria-label="Main">
+    <a href="#home">Home</a><a href="#about">About us</a><a href="#destinations">Study destinations</a><a href="#courses">Courses &amp; programmes</a><a class="btn" href="#contact">Contact us</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1" style="outline:0">
+
+<!-- ================= HOME ================= -->
+<div class="view" id="home">
+  <section class="hero">
+    <canvas id="globe" role="img" aria-label="Globe showing Malta, the USA and Europe"></canvas>
+    <div class="wrap">
+      <h1>Study abroad, or earn your degree from home</h1>
+      <p class="lead">Bachelor's, Master's, PhD and DBA programmes in Malta, the USA and Europe, and doctorates you can complete online.</p>
+      <div class="row"><a class="btn" href="#courses">Browse programmes</a><a class="btn line" href="#contact">Ask a counsellor</a></div>
+      <div class="spin" role="group" aria-label="Turn the globe to a destination">Turn the globe to
+        <button data-p="0" aria-pressed="true">Malta</button><button data-p="1" aria-pressed="false">USA</button><button data-p="2" aria-pressed="false">Europe</button></div>
+    </div>
+  </section>
+
+  <section class="routes" aria-label="Two ways to study">
+    <a href="#destinations"><figure><img src="img/departure.svg" alt="Aircraft climbing past a departure lounge window, with a suitcase and backpack waiting"></figure>
+      <div><h2>Go to campus</h2><p class="lead">Live in Malta, the USA or mainland Europe while you study. We help you compare universities, apply, and prepare your visa paperwork.</p><span class="go">See destinations</span></div></a>
+    <a class="night" href="#online"><figure><img src="img/online.svg" alt="Desk at night with an online seminar on a laptop and a lit city outside"></figure>
+      <div><h2>Stay where you are</h2><p class="lead">Keep your job and your city. Meet your supervisor by video, research in your own time and defend your thesis at doctoral level.</p><span class="go">See online doctorates</span></div></a>
+  </section>
+
+  <section class="sec wrap">
+    <div class="head"><h2>Three places to start looking</h2><p class="lead">Each one suits a different budget, length of study and career plan.</p></div>
+    <div class="places">
+      <a href="#malta"><figure><img src="img/malta.svg" alt="Harbour city with a dome and spire above bastion walls, and a painted fishing boat"></figure><div><h3>Malta</h3><p>English-speaking and inside the EU, on an island you can cross in an hour.</p></div></a>
+      <a href="#usa"><figure><img src="img/usa.svg" alt="Students crossing a university lawn towards a domed library and clock tower"></figure><div><h3>USA</h3><p>Four-year degrees with room to change your mind about your major.</p></div></a>
+      <a href="#europe"><figure><img src="img/europe.svg" alt="Gabled canal houses with a church tower behind and a bicycle on the quay"></figure><div><h3>Europe</h3><p>Shared degree standards across dozens of countries, often taught in English.</p></div></a>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:clamp(56px,8vw,112px)">
+    <div class="head"><h2>Find your level</h2><p class="lead">Start from the qualification you want next.</p></div>
+    <div class="levels">
+      <a href="#courses-bachelors"><span class="big">Bachelor's</span><p class="soft">Your first degree, straight after school or after time in work.</p><span>3 to 4 years</span></a>
+      <a href="#courses-masters"><span class="big">Master's</span><p class="soft">Go deeper in your field, or move into a new one.</p><span>1 to 2 years</span></a>
+      <a href="#courses-phd"><span class="big">PhD</span><p class="soft">Original research that adds something new to your subject.</p><span>3 to 6 years</span></a>
+      <a href="#courses-dba"><span class="big">DBA</span><p class="soft">A doctorate for senior managers, built on a real business problem.</p><span>3 to 5 years</span></a>
+    </div>
+  </section>
+
+  <section class="sec wrap night">
+    <div class="head"><h2>From first question to first class</h2><p class="lead">Four stages, with one point of contact throughout.</p></div>
+    <ol class="steps">
+      <li><h3>Tell us your plan</h3><p class="soft">Your qualifications, budget, timing and what you want the degree to do for you.</p></li>
+      <li><h3>Compare a shortlist</h3><p class="soft">Suitable programmes side by side, with entry requirements, fees and recognition.</p></li>
+      <li><h3>Apply</h3><p class="soft">Help with your statement, references, transcripts and, for doctorates, your research proposal.</p></li>
+      <li><h3>Get ready</h3><p class="soft">Visa documents and arrival planning, or your online study set-up.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec wrap faq">
+    <h2>Questions people ask first</h2>
+    <div>
+      <details open><summary>Will my degree be recognised?</summary><p>That depends on the university awarding it and the country where you will use it. Before you apply, check the university's accreditation and ask the recognition body in your own country. In India, for example, that means UGC and AIU guidance. Online degrees can have separate rules.</p></details>
+      <details><summary>Can I really do a doctorate online?</summary><p>Yes. Some universities supervise doctoral research remotely, with video meetings and digital library access. A few ask you to attend a short residency or the final defence in person, so check this before you enrol.</p></details>
+      <details><summary>Should I choose a PhD or a DBA?</summary><p>Choose a PhD if you want an academic or research career. Choose a DBA if you want to stay in management and research a problem from your own industry. <a href="#phd-dba">Compare the two</a>.</p></details>
+      <details><summary>Do I need an English test?</summary><p>Most programmes taught in English ask for a test such as IELTS or TOEFL. Some universities waive it if you already studied in English. The rule is set by each university.</p></details>
+      <details><summary>When should I start applying?</summary><p>For an autumn start, begin about a year ahead. That leaves time for tests, documents and the visa. Online programmes often have several start dates a year.</p></details>
+    </div>
+  </section>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div class="view" id="about" hidden>
+  <section class="open">
+    <div><h1>A degree is a big decision. We help you make it carefully.</h1>
+    <p class="lead">Globe Era Education guides students and working professionals towards Bachelor's, Master's, PhD and DBA programmes, on campus in Malta, the USA and Europe, or online.</p></div>
+    <figure><img src="img/departure.svg" alt="Aircraft climbing past a departure lounge window, with a suitcase and backpack waiting"></figure>
+  </section>
+  <section class="sec wrap two">
+    <h2>What we help with</h2>
+    <div class="lines">
+      <div><h3>Choosing</h3><p class="soft">Matching your grades, budget and goals to programmes you can realistically enter and finish.</p></div>
+      <div><h3>Applying</h3><p class="soft">Statements, references, transcripts and deadlines, kept in one plan.</p></div>
+      <div><h3>Research proposals</h3><p class="soft">For PhD and DBA applicants: shaping a question, a method and a proposal a supervisor will want to read.</p></div>
+      <div><h3>Moving or logging in</h3><p class="soft">Visa paperwork and arrival planning for campus students. Study set-up and schedule for online students.</p></div>
+    </div>
+  </section>
+  <section class="sec wrap night two">
+    <h2>How we advise</h2>
+    <div class="lines">
+      <div><h3>Recognition comes first</h3><p class="soft">We look at who awards the degree and where it counts before we talk about anything else.</p></div>
+      <div><h3>The full cost, early</h3><p class="soft">Tuition, living costs, insurance, tests and visa fees belong in one figure before you apply.</p></div>
+      <div><h3>No promises we can't keep</h3><p class="soft">Universities decide admissions and governments decide visas. Nobody can guarantee either, and we won't claim to.</p></div>
+    </div>
+  </section>
+  <section class="sec wrap two">
+    <h2>Who we work with</h2>
+    <div class="lines">
+      <div><h3>School leavers</h3><p class="soft">Choosing a first degree and a first country, usually with parents in the conversation.</p></div>
+      <div><h3>Graduates</h3><p class="soft">Picking a Master's that moves a career forward or changes its direction.</p></div>
+      <div><h3>Working professionals</h3><p class="soft">Taking on a doctorate, often online, without leaving a job.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= DESTINATIONS ================= -->
+<div class="view" id="destinations" hidden>
+  <section class="plain wrap"><h1>Where would you like to study?</h1><p class="lead">What degrees look like in each place, and who each one suits.</p>
+    <div class="row"><a class="btn line" href="#malta">Malta</a><a class="btn line" href="#usa">USA</a><a class="btn line" href="#europe">Europe</a></div></section>
+  <article class="dest" id="malta"><figure><img src="img/malta.svg" alt="Harbour city with a dome and spire above bastion walls, and a painted fishing boat"></figure><div>
+    <h2>Malta</h2><p class="lead">English is an official language, the euro is the currency, and the country is part of both the EU and the Schengen area.</p>
+    <dl><div><dt>Bachelor's</dt><dd>Usually 3 years</dd></div><div><dt>Master's</dt><dd>1 to 2 years</dd></div><div><dt>Main intake</dt><dd>Autumn, with some spring starts</dd></div><div><dt>Often chosen for</dt><dd>Business, hospitality, computing, health</dd></div><div><dt>Suits you if</dt><dd>You want a small, English-speaking base in Europe</dd></div></dl>
+    <a class="btn" href="#contact" data-dest="Malta">Ask about Malta</a></div></article>
+  <article class="dest night" id="usa"><figure><img src="img/usa.svg" alt="Students crossing a university lawn towards a domed library and clock tower"></figure><div>
+    <h2>USA</h2><p class="lead">A broad choice of universities and a flexible system. Many students settle on a major only after their first year or two.</p>
+    <dl><div><dt>Bachelor's</dt><dd>Usually 4 years</dd></div><div><dt>Master's</dt><dd>1 to 2 years</dd></div><div><dt>PhD</dt><dd>Often 4 to 6 years, including coursework</dd></div><div><dt>Main intake</dt><dd>Autumn, with a smaller spring intake</dd></div><div><dt>Suits you if</dt><dd>You want flexibility, research depth and campus life</dd></div></dl>
+    <a class="btn" href="#contact" data-dest="USA">Ask about the USA</a></div></article>
+  <article class="dest" id="europe"><figure><img src="img/europe.svg" alt="Gabled canal houses with a church tower behind and a bicycle on the quay"></figure><div>
+    <h2>Europe</h2><p class="lead">Most European countries share one degree structure and credit system, ECTS, so it is easier to study in one and continue in another.</p>
+    <dl><div><dt>Bachelor's</dt><dd>3 to 4 years, 180 to 240 ECTS</dd></div><div><dt>Master's</dt><dd>1 to 2 years, 60 to 120 ECTS</dd></div><div><dt>PhD</dt><dd>Usually 3 to 4 years</dd></div><div><dt>Main intake</dt><dd>Autumn, with some spring starts</dd></div><div><dt>Suits you if</dt><dd>You want wide choice and a shorter Bachelor's</dd></div></dl>
+    <a class="btn" href="#contact" data-dest="Europe">Ask about Europe</a></div></article>
+  <section class="sec wrap two"><h2>Before you choose a country</h2><div class="lines">
+    <div><h3>Visa and work rules</h3><p class="soft">These change often. Always confirm them with the embassy or the government's own website.</p></div>
+    <div><h3>Living costs</h3><p class="soft">Rent varies more between cities than between countries. Compare cities, not averages.</p></div>
+    <div><h3>What happens after</h3><p class="soft">Ask where graduates of the exact programme go next, and whether your home country recognises the degree.</p></div></div></section>
+</div>
+
+<!-- ================= COURSES ================= -->
+<div class="view" id="courses" hidden>
+  <section class="plain wrap"><h1>Courses and programmes</h1><p class="lead">Four levels of study, on campus or online.</p></section>
+  <section class="wrap" style="padding-bottom:clamp(48px,6vw,88px)">
+    <h2 style="margin-bottom:22px;font-size:28px">How long each one takes</h2>
+    <div class="years" id="years"></div>
+    <p class="key"><span><i></i>Shortest typical length</span><span><i></i>Can take up to</span></p>
+    <p class="soft" style="font-size:15px;margin-top:8px">Years of full-time study. Part-time study takes longer.</p>
+  </section>
+  <section class="wrap" id="finder" style="padding-bottom:clamp(56px,8vw,112px)">
+    <h2 style="margin-bottom:28px">Find a subject</h2>
+    <div class="filters">
+      <fieldset><legend>Level</legend><div class="pick" id="lv"></div></fieldset>
+      <fieldset><legend>How you study</legend><div class="pick" id="md"></div></fieldset>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <ul id="subjects"></ul>
+    <p class="soft" style="font-size:15px;margin-top:18px">Subject areas are a guide. Availability depends on the university and intake, so ask us for the current list.</p>
+  </section>
+  <section class="open night" id="online">
+    <div><h2>Online doctorates</h2><p class="lead">A PhD or DBA supervised remotely, for people who can't pause a career or move a family.</p>
+    <p class="soft">Expect a steady weekly commitment over several years. The research standard is the same as on campus: an original thesis, examined by experts.</p>
+    <a class="btn" href="#contact" data-level="PhD" data-dest="Online">Ask about online doctorates</a></div>
+    <figure><img src="img/online.svg" alt="Desk at night with an online seminar on a laptop and a lit city outside"></figure>
+  </section>
+  <section class="wrap night" style="padding-bottom:clamp(56px,8vw,112px);padding-top:clamp(40px,5vw,72px)">
+    <h3 style="margin-bottom:36px;font-size:26px">How an online doctorate runs</h3>
+    <ol class="steps">
+      <li><h3>Proposal</h3><p class="soft">Set out your question and method, and find a supervisor whose work fits.</p></li>
+      <li><h3>Research training</h3><p class="soft">Online modules in methods, ethics and academic writing.</p></li>
+      <li><h3>Supervised research</h3><p class="soft">Collect and analyse your data, with regular video meetings and progress reviews.</p></li>
+      <li><h3>Thesis and defence</h3><p class="soft">Submit your thesis and defend it before examiners, online or in person.</p></li>
+    </ol>
+  </section>
+  <section class="sec wrap" id="phd-dba">
+    <h2 style="margin-bottom:36px">PhD or DBA?</h2>
+    <table><thead><tr><th><span style="position:absolute;clip-path:inset(50%)">Question</span></th><th>PhD</th><th>DBA</th></tr></thead><tbody>
+      <tr><th scope="row">Aim</th><td>New theory or knowledge in a subject</td><td>New knowledge applied to a management problem</td></tr>
+      <tr><th scope="row">Who it suits</th><td>Future academics and researchers</td><td>Experienced managers, consultants and founders</td></tr>
+      <tr><th scope="row">Usual entry</th><td>A Master's degree, or a strong Bachelor's in some countries</td><td>A Master's or MBA, plus several years in management</td></tr>
+      <tr><th scope="row">Subject</th><td>Any discipline</td><td>Business and management</td></tr>
+      <tr><th scope="row">Result</th><td>Doctor of Philosophy</td><td>Doctor of Business Administration</td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<div class="view" id="contact" hidden>
+  <section class="contact">
+    <div class="night"><h1>Tell us what you're planning</h1><p class="lead">A few details are enough to start. If you'd rather write your own email, use the address below.</p>
+      <a class="mail" href="mailto:globeeraeducation@gmail.com">globeeraeducation@gmail.com</a>
+      <div class="lines" style="margin-top:12px"><div style="grid-template-columns:minmax(0,1fr)"><h3>Useful to include</h3><p class="soft">Your highest qualification, when you'd like to start, your rough budget, and any test scores you already have. Please don't send passport or bank details.</p></div></div></div>
+    <div><h2 style="margin-bottom:28px;font-size:30px">Your enquiry</h2>
+      <form id="enq" novalidate>
+        <div class="f full"><label for="name">Full name</label><input id="name" autocomplete="name" aria-describedby="name-e"><p class="err" id="name-e"></p></div>
+        <div class="f"><label for="email">Email</label><input id="email" type="email" autocomplete="email" aria-describedby="email-e"><p class="err" id="email-e"></p></div>
+        <div class="f"><label for="phone">Phone <small>(optional)</small></label><input id="phone" type="tel" autocomplete="tel"></div>
+        <div class="f"><label for="level">Level</label><select id="level"><option>Not sure yet</option><option>Bachelor's</option><option>Master's</option><option>PhD</option><option>DBA</option></select></div>
+        <div class="f"><label for="dest">Where</label><select id="dest"><option>Not sure yet</option><option>Malta</option><option>USA</option><option>Europe</option><option>Online</option></select></div>
+        <div class="f full"><label for="msg">What would you like to know?</label><textarea id="msg" aria-describedby="msg-e"></textarea><p class="err" id="msg-e"></p></div>
+        <div class="full"><button class="btn" type="submit">Prepare my email</button></div>
+      </form>
+      <div id="ready" hidden tabindex="-1"><h3>Your email is ready. It hasn't been sent yet.</h3><p class="soft">Open it in your email app and press send, or copy it and send it to globeeraeducation@gmail.com.</p><pre id="draft"></pre><div class="row"><a class="btn" id="openmail" href="#contact">Open in email app</a><button class="btn line" id="copy" type="button">Copy message</button></div></div>
+    </div>
+  </section>
+</div>
+</main>
+
+<section class="close sec wrap night" id="closing"><h2>Not sure where you fit? Ask us, and we'll help you narrow it down.</h2><a class="btn" href="#contact">Contact us</a></section>
+<footer class="wrap"><div>
+  <div><a class="brand" href="#home"><img src="img/logo.svg" alt=""><span>Globe Era<span>Education</span></span></a><p>Guidance on degrees in Malta, the USA and Europe, and on doctorates online.</p><a class="m" href="mailto:globeeraeducation@gmail.com">globeeraeducation@gmail.com</a></div>
+  <ul><li><a href="#home">Home</a></li><li><a href="#about">About us</a></li><li><a href="#destinations">Study destinations</a></li><li><a href="#courses">Courses &amp; programmes</a></li><li><a href="#contact">Contact us</a></li></ul>
+  <ul><li><a href="#courses-bachelors">Bachelor's</a></li><li><a href="#courses-masters">Master's</a></li><li><a href="#courses-phd">PhD</a></li><li><a href="#courses-dba">DBA</a></li><li><a href="#online">Online doctorates</a></li></ul>
+</div><p class="legal">© <span id="yr">2026</span> Globe Era Education. Admission decisions are made by universities and visa decisions by governments. Durations on this site are typical, not guaranteed.</p></footer>
+
+<script src="js/d3-array.min.js"></script><script src="js/d3-geo.min.js"></script><script src="js/land.js"></script>
+<script src="js/site.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),ids=['name','email','phone','level','dest','msg'];h?.snapshot(()=>({f:ids.map(i=>$(i).value)}));h?.ready(d=>d.f?.forEach((v,i)=>{$(ids[i]).value=v}))</script>
+</body>
+</html>
