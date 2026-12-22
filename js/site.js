@@ -41,8 +41,8 @@ if (form) {
     if (bad.length) return bad[0].focus();
     const data = Object.fromEntries(new FormData(form)), url = form.dataset.endpoint, email = url.split('/').pop();
     const body = Object.entries(data).filter(([k, v]) => k[0] !== '_' && v).map(([k, v]) => `${k}: ${v}`).join('\n');
-    button.disabled = true; button.textContent = 'Submitting'; box.hidden = true;
-    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
+    button.disabled = true; button.textContent = 'Submitting, please wait'; box.hidden = true;
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 60000);
     try {
       const r = await fetch(url, { method: 'POST', signal: stop.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...data, _captcha: 'false' }) });
       const out = await r.json();
@@ -50,7 +50,8 @@ if (form) {
       form.reset(); say('ok', 'Enquiry submitted', 'Thank you. We have received your details and will reply by email or phone.');
     } catch (err) {
       console.warn('Enquiry not delivered:', err.message);
-      say('fail', 'Your enquiry was not sent', 'Your details are still in the form. Please try again, or use the link below.', `mailto:${email}?subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(body)}`);
+      const slow = err.name === 'AbortError', setup = /activat/i.test(err.message);
+      say('fail', slow ? 'We could not confirm that your enquiry was sent' : 'Your enquiry was not sent', `Your details are still in the form. Please use the link below${setup ? '. (Form setup is not complete.)' : ', or try again in a few minutes.'}`, `mailto:${email}?subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(body)}`);
     } finally { clearTimeout(timer); button.disabled = false; button.textContent = 'Submit Enquiry'; }
   });
 }
