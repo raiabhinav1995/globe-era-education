@@ -105,7 +105,7 @@ const globe = (() => {
     const k = Math.min(devicePixelRatio || 1, 2), small = innerWidth <= 820;
     W = b.width; H = b.height; cv.width = W * k; cv.height = H * k; c.setTransform(k, 0, 0, k, 0, 0);
     if (small) { R = Math.min(W * .42, 170); cx = W / 2; cy = H - R - 28; ang = 90 - T; }
-    else { R = Math.min(H * .42, W * .235); cx = Math.min(W * .7, W - R - 24); cy = H / 2; ang = T; }
+    else { R = Math.min(H * .42, W * .21); cx = Math.min(W * .74, W - R - 24); cy = H / 2; ang = T; }
     draw();
   }
   function half() { // night side polygon
