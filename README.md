@@ -48,6 +48,8 @@ Everything except `fees` is required.
 
 `node build.mjs` writes `sitemap.xml`, `robots.txt`, canonical addresses and structured data. Each page's search title and description are the first lines of its file in `src/pages/`. Keep titles under about 65 characters and descriptions under about 160.
 
+The site is verified in Google Search Console under globeeraeducation@gmail.com. Do not remove `googleVerification` from `site.config.json`, or access is lost.
+
 ## Photographs
 
 From Unsplash, free for commercial use under the Unsplash License.
