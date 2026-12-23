@@ -14,7 +14,7 @@ nav.addEventListener('click', e => { if (e.target.closest('a')) toggle(false); }
 /* Enquiry form */
 const form = $('#enquiry');
 if (form) {
-  const box = $('#status'), button = form.querySelector('button'), fields = [...form.querySelectorAll('[data-msg]')];
+  const box = $('#status'), fields = [...form.querySelectorAll('[data-msg]')];
   const asked = new URLSearchParams(location.search);
   for (const id of ['programme', 'subject']) if (asked.get(id)) { const o = [...form[id].options].find(o => o.value === asked.get(id)); if (o) o.selected = true; }
   if (asked.get('about')) $('#message').value = `I would like to know more about: ${asked.get('about').slice(0, 120)}`;
@@ -28,30 +28,30 @@ if (form) {
   };
   fields.forEach(el => el.addEventListener('change', () => el.hasAttribute('aria-invalid') && check(el)));
 
-  const say = (kind, title, text, link) => {
-    box.className = 'wide ' + kind; box.replaceChildren();
-    const h = document.createElement('strong'), p = document.createElement('p'); h.textContent = title; p.textContent = text; box.append(h, p);
-    if (link) { const a = document.createElement('a'); a.href = link; a.textContent = 'Send this enquiry by email instead'; box.append(a); }
-    box.hidden = false; box.focus();
-  };
-
-  form.addEventListener('submit', async e => {
+  // The visitor sends the message from their own app, so the page never claims it was sent
+  form.addEventListener('submit', e => {
     e.preventDefault();
     const bad = fields.filter(el => !check(el));
     if (bad.length) return bad[0].focus();
-    const data = Object.fromEntries(new FormData(form)), url = form.dataset.endpoint, email = form.dataset.email;
-    const body = Object.entries(data).filter(([k, v]) => v && form.elements[k]?.id).map(([k, v]) => `${k}: ${v}`).join('\n');
-    button.disabled = true; button.textContent = 'Submitting, please wait'; box.hidden = true;
-    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 30000);
-    try {
-      const r = await fetch(url, { method: 'POST', signal: stop.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-      const out = await r.json();
-      if (!r.ok || String(out.success) !== 'true') throw Error(out.message || r.status);
-      form.reset(); say('ok', 'Enquiry submitted', 'Thank you. We have received your details and will reply by email or phone.');
-    } catch (err) {
-      console.warn('Enquiry not delivered:', err.message);
-      const slow = err.name === 'AbortError', setup = /activat/i.test(err.message);
-      say('fail', slow ? 'We could not confirm that your enquiry was sent' : 'Your enquiry was not sent', `Your details are still in the form. Please use the link below${setup ? '. (Form setup is not complete.)' : ', or try again in a few minutes.'}`, `mailto:${email}?subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(body)}`);
-    } finally { clearTimeout(timer); button.disabled = false; button.textContent = 'Submit Enquiry'; }
+    const text = [...form.elements].filter(el => el.name && el.value.trim()).map(el => `${el.name}: ${el.value.trim()}`).join('\n');
+    const { email, whatsapp } = form.dataset, useWa = e.submitter?.value === 'whatsapp', enc = encodeURIComponent;
+    const title = `Website enquiry from ${$('#name').value.trim()}`;
+    const mail = `mailto:${email}?subject=${enc(title)}&body=${enc(text.replace(/\n/g, '\r\n'))}`;
+    const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(email)}&su=${enc(title)}&body=${enc(text)}`;
+    const wa = `https://wa.me/${whatsapp}?text=${enc(`New enquiry from the website\n\n${text}`)}`;
+
+    const add = (tag, words, props) => Object.assign(document.createElement(tag), { textContent: words, ...props });
+    const tab = { target: '_blank', rel: 'noopener' };
+    const copy = add('button', 'Copy details', { type: 'button', onclick: async () => {
+      try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied'; }
+      catch { copy.textContent = 'Could not copy'; }
+    } });
+    box.className = 'wide';
+    box.replaceChildren(
+      add('strong', 'One more step: press send'),
+      add('p', useWa ? 'WhatsApp should now be open with your details. Press send there to reach us.' : `Your email app should now be open with your details. Press send there. If nothing opened, use Gmail, or copy the details and email them to ${email}.`),
+      add('a', useWa ? 'Open WhatsApp again' : 'Open in Gmail', { href: useWa ? wa : gmail, ...tab }), copy);
+    box.hidden = false; box.focus();
+    if (useWa) open(wa, '_blank', 'noopener'); else location.href = mail;
   });
 }

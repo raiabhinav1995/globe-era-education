@@ -28,15 +28,12 @@ const programmes = cfg.programmes.length ? `<section class="sec wrap" id="availa
   return `<li><p class="note">${esc(p.level)}</p><h3>${esc(p.name)}</h3><dl>${FIELDS.filter(([k]) => p[k]).map(([k, l]) => `<div><dt>${l}</dt><dd>${esc(p[k])}</dd></div>`).join('')}</dl><a class="btn line" href="contact.html?about=${encodeURIComponent(p.name)}">Enquire</a></li>`;
 }).join('')}</ul></section>` : '';
 
-// Enquiries go through Web3Forms when its key is set, otherwise through FormSubmit
-const web3 = Boolean(cfg.web3formsKey);
-const form = web3 ? { formEndpoint: 'https://api.web3forms.com/submit', formAction: 'https://api.web3forms.com/submit', formHost: 'https://api.web3forms.com', formService: 'Web3Forms',
-  formHidden: `<input type="hidden" name="access_key" value="${esc(cfg.web3formsKey)}"><input type="hidden" name="subject" value="New website enquiry"><input type="hidden" name="from_name" value="Globe Era Education website">`, trap: 'botcheck' }
-  : { formAction: cfg.formEndpoint.replace('/ajax/', '/'), formHost: 'https://formsubmit.co', formService: 'FormSubmit',
-  formHidden: '<input type="hidden" name="_subject" value="New website enquiry"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">', trap: '_honey' };
+// The enquiry form opens WhatsApp (when a number is set) or email with the details filled in
+const sendButtons = wa ? '<button class="btn" type="submit" value="whatsapp">Send on WhatsApp</button><button class="btn line" type="submit" value="email">Send by Email</button>'
+  : '<button class="btn" type="submit" value="email">Send by Email</button>';
 
 const vars = {
-  ...cfg, ...form, programmes, version, year: new Date().getFullYear(),
+  ...cfg, sendButtons, sendNote: wa ? 'WhatsApp or your email app' : 'your email app', waDigits: digits(cfg.whatsapp), programmes, version, year: new Date().getFullYear(),
   subjects: SUBJECTS.map(s => `<li><a href="contact.html?subject=${encodeURIComponent(s)}">${s}${icon('chevron-right')}</a></li>`).join(''),
   subjectOptions: SUBJECTS.map(s => `<option>${s}</option>`).join(''),
   reach: reach.map(([i, l, h, t]) => `<li>${icon(i)}<div><span>${l}</span><a href="${h}">${t}</a></div></li>`).join(''),

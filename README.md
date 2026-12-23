@@ -6,7 +6,7 @@ Static website. The pages in the root folder are generated from `src/`, so edit 
 
 | What | Where |
 | --- | --- |
-| Email, WhatsApp, phone, form address, programmes | `site.config.json` |
+| Email, WhatsApp, phone, programmes | `site.config.json` |
 | Page text, titles and descriptions | `src/pages/` |
 | Header and footer | `src/layout.html` |
 | Navigation, subject list | top of `build.mjs` |
@@ -24,15 +24,9 @@ If the site moves to its own domain, change `url` in `site.config.json` and rebu
 
 ## Enquiry form
 
-Recommended: Web3Forms (free for 250 enquiries a month).
+No service or account is needed. The form opens the visitor's email app, or WhatsApp, with their details filled in, and the visitor presses send.
 
-1. Create a form at https://app.web3forms.com/onboarding/create using the business email.
-2. Put the access key from that email in `web3formsKey` in `site.config.json`. The key is meant to be public.
-3. Run `node build.mjs`, commit, push, and send a test enquiry from the live site.
-
-With no key set, the form uses FormSubmit, which needs a one-time activation from the inbox and did not respond reliably in testing on 22 December 2026.
-
-If delivery fails, the visitor is told so and offered an email link with their details filled in.
+Email goes to `email` in `site.config.json`. Fill in `whatsapp` there (with the country code) and "Send on WhatsApp" becomes the main button.
 
 ## Add a programme
 

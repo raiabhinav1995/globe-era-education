@@ -118,7 +118,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-content:start;bac
 .f input,select,textarea{width:100%;min-height:50px;padding:11px 13px;border:1px solid #8d99af;border-radius:4px;background:#fff;color:var(--ink);font:400 16px/1.4 "Hanken Grotesk",sans-serif}
 textarea{resize:vertical}.f input:focus,select:focus,textarea:focus{border-color:var(--navy);outline:2px solid var(--navy);outline-offset:0}
 [aria-invalid=true]{border-color:#b3261e!important}.err{font-size:15px;color:#b3261e;margin-top:5px}.err:empty{display:none}
-.consent{font-size:15px;color:var(--muted)}#status{padding:18px 20px;border-radius:4px;background:#fff;border-left:4px solid #1f7a4d}#status.fail{border-color:#b3261e}
+.consent{font-size:15px;color:var(--muted)}#status{padding:18px 20px;border-radius:4px;background:#fff;border-left:4px solid var(--gold)}#status a,#status button{display:inline-flex;align-items:center;min-height:44px;margin:6px 22px 0 0;padding:0;border:0;background:none;color:var(--navy2);font:600 16px "Hanken Grotesk",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media(max-width:900px){.contact{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}form .btn{width:100%}}
 
 /* Legal */
