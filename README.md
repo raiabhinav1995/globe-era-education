@@ -20,7 +20,7 @@ WhatsApp and phone appear across the site only when they are filled in. Write nu
 
 GitHub Pages serves the root of the `main` branch. Push to `main` and the site updates in one to two minutes.
 
-If the site moves to its own domain, change `url` in `site.config.json` and rebuild.
+The site uses the domain globeeraeducation.com. The `CNAME` file tells GitHub Pages this, so do not delete it. To change the domain, edit `CNAME` and `url` in `site.config.json`, then rebuild.
 
 ## Enquiry form
 
