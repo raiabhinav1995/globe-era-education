@@ -44,6 +44,10 @@ Add entries to `programmes` in `site.config.json`. A list appears on the Online 
 
 Everything except `fees` is required.
 
+## Search engines
+
+`node build.mjs` writes `sitemap.xml`, `robots.txt`, canonical addresses and structured data. Each page's search title and description are the first lines of its file in `src/pages/`. Keep titles under about 65 characters and descriptions under about 160.
+
 ## Photographs
 
 From Unsplash, free for commercial use under the Unsplash License.

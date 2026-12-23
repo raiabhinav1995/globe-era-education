@@ -9,7 +9,7 @@ const version = createHash('sha256').update(text('css/site.css') + text('js/site
 
 const NAV = [['index', 'Home'], ['about', 'About Us'], ['programmes', 'Online Programmes'], ['how-it-works', 'How It Works'], ['contact', 'Contact Us']];
 const SUBJECTS = ['Business Administration', 'Management', 'Finance and Accounting', 'Marketing', 'Human Resource Management', 'Information Technology', 'Computer Science', 'Education', 'Healthcare Management', 'Leadership and Strategy', 'Project Management'];
-const nav = cur => NAV.map(([f, t]) => `<a href="${f}.html"${f === cur ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+const nav = cur => NAV.map(([f, t]) => `<a href="${f === 'index' ? './' : f + '.html'}"${f === cur ? ' aria-current="page"' : ''}>${t}</a>`).join('');
 
 // Contact details appear only when they are filled in site.config.json
 const digits = s => s.replace(/\D/g, '');
@@ -40,19 +40,25 @@ const vars = {
   footcontact: reach.map(([, l, h, t]) => `<a href="${h}">${l === 'Email' ? t : `${l}: ${t}`}</a>`).join('') + '<a href="contact.html">Send an enquiry</a>',
   float: wa ? `\n<a class="wa" href="${wa}">${icon('message-circle')}<span class="sr">Chat on WhatsApp</span></a>` : '',
   closing: `<section class="closing"><div class="wrap"><div><h2>Find the Right Online Degree for You</h2><p>Tell us about your background and goals, and we'll help you explore your options.</p></div><a class="btn gold" href="contact.html">Enquire Now</a></div></section>`,
-  jsonld: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'Globe Era Education', url: cfg.url, logo: cfg.url + 'img/logo-full.webp', email: cfg.email, ...(cfg.phone && { telephone: cfg.phone }) })
+  org: { '@type': 'Organization', '@id': cfg.url + '#organisation', name: 'Globe Era Education', url: cfg.url, logo: cfg.url + 'img/logo-full.webp', email: cfg.email, ...(cfg.phone && { telephone: cfg.phone }), description: "Education consultancy guiding students and working professionals towards online Bachelor's, Master's and Doctoral programmes." }
 };
 const fill = (s, v) => s.replace(/\{\{icon:([\w-]+)\}\}/g, (_, n) => icon(n)).replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in v)) throw Error('Unknown ' + m); return v[k]; });
 
 const urls = [];
 for (const file of readdirSync(at('src/pages'))) {
-  const name = file.replace('.html', ''), src = text(`src/pages/${file}`), head = src.match(/^<!--\ntitle: (.*)\ndescription: (.*)\n-->\n/);
+  const name = file.replace('.html', ''), src = text(`src/pages/${file}`), head = src.match(/^<!--\ntitle: (.*)\ndescription: (.*)\n(?:crumb: (.*)\n)?-->\n/);
   const canonical = cfg.url + (name === 'index' ? '' : file), lost = name === '404';
   if (!lost) urls.push(canonical);
-  const v = { ...vars, title: esc(head[1]), description: esc(head[2]), canonical, nav: nav(name), footnav: nav(name),
+  // Pages with a "crumb" line sit under Online Programmes
+  const crumb = head[3], graph = [vars.org, { '@type': 'WebSite', '@id': cfg.url + '#website', url: cfg.url, name: 'Globe Era Education', publisher: { '@id': cfg.url + '#organisation' } }];
+  if (!lost) graph.push({ '@type': 'WebPage', url: canonical, name: head[1], description: head[2], inLanguage: 'en', isPartOf: { '@id': cfg.url + '#website' } });
+  if (crumb) graph.push({ '@type': 'BreadcrumbList', itemListElement: [['Home', cfg.url], ['Online Programmes', cfg.url + 'programmes.html'], [crumb, canonical]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
+  const v = { ...vars, crumbs: crumb ? `<nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a> / <a href="programmes.html">Online Programmes</a> / <span aria-current="page">${crumb}</span></nav>` : '',
+    jsonld: JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }), title: esc(head[1]), description: esc(head[2]), canonical, nav: nav(crumb ? 'programmes' : name), footnav: nav(name),
     base: lost ? `\n<base href="${cfg.url}">` : '', robots: lost ? '\n<meta name="robots" content="noindex">' : '' };
   v.content = fill(src.slice(head[0].length).trim(), v);
   write(at(file), fill(layout, v));
 }
 write(at('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+write(at('robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${cfg.url}sitemap.xml\n`);
 console.log(`Built ${urls.length + 1} pages`);
